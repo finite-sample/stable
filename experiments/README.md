@@ -46,6 +46,11 @@ because they overlap. The outer bootstrap can duplicate observations across the
 selector's internal training/validation split; the independent final test set
 evaluates that implemented workflow, not selection with a fresh validation sample.
 
+The representative and split-voting studies report instability over all pairs of outer
+fits. The Monte Carlo diagnostics in the dataset rows use ten disjoint
+pairs. They describe variation in that smaller paired comparison. The
+intervals above resample whole datasets and do not use those diagnostics.
+
 Run `uv run python -m experiments.representative_confirmatory`.
 The earlier `selection_rules_experiment` is a fixed-dataset pilot, with its own
 results under `results/selection_rules/`.

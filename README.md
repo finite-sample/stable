@@ -279,7 +279,7 @@ alpha        r2    pairwise    on frontier
 1000.0    0.292        38.0        yes
 ```
 
-Ridge at `alpha=100` is free money: it is the most accurate configuration on
+On this validation split, ridge at `alpha=100` is the most accurate choice on
 the grid and 40% less unstable than `alpha=10`. `alpha=1000` is a real trade,
 giving up 0.115 of R-squared to cut instability by another factor of 2.4.
 Everything below `alpha=100` is dominated, which is the useful output of the
@@ -366,11 +366,10 @@ path_agreement(trees, X_eval)  # 0.124
 explanation_instability(trees, max_depth=2)  # jaccard_mean 0.541
 ```
 
-Half the resampled trees open on a different feature than the modal one, and
-only 12% of patients are routed through the same sequence of questions as the
-modal path for that patient. The predictions of these trees are moderately
-unstable; the explanation is worthless. That gap is the reason the two are
-measured separately.
+Half the resampled trees open on a different feature than the modal one.
+For each patient, count the share of trees that follow that patient's most
+common sequence of features. The average share is only 12%. Two paths can
+use different features that carry much the same information.
 
 ## Pick one model out of a resampled pool
 
@@ -410,26 +409,23 @@ It clones any scikit-learn-compatible estimator, handles multiclass, passes
 scikit-learn's maintained estimator checks in both regression and
 classification modes, and is not tree-specific.
 
-Whether picking the medoid instead of the best-scoring candidate is worth doing
-depends on the task, and the evidence is uneven. A study run against a frozen
-pre-analysis plan compared medoid selection with best-validation selection from
-the same pool of 12 candidates, over 288 synthetic datasets in 12 design cells.
-Instability fell in all 12 cells, by 9.2% on average (95% interval -10.2% to
--8.1%), but the cells differ:
+The [tree rerun](https://github.com/finite-sample/stable-cart/blob/main/experiments/README.md)
+compared the medoid with the best validation score from the same pool of 12
+trees on 144 synthetic datasets. Across six equally weighted settings, the
+mean instability contrast was -8.27% (95% interval -9.19% to -7.32%).
+The contrast is twice the difference divided by the sum, expressed as a
+percentage, with zero for two zeros.
 
-| Base estimator and task | Instability | Score difference |
+| Task | Instability contrast | Test score difference |
 |---|---:|---:|
-| Linear classification | -17.5% | +0.03 accuracy points |
-| Tree classification | -12.7% | -1.08 accuracy points |
-| Tree regression | -4.7% | +0.004 R-squared |
-| Linear regression | -1.7% | 0.000 R-squared |
+| Classification, squared probability distance | -11.57% | -0.99 accuracy points |
+| Regression, squared prediction distance | -4.96% | +0.0066 R-squared |
 
-Linear classification is the clear case. Tree regression gains a little at no
-cost. Tree classification pays about a point of accuracy, which broke the
-guardrail the study fixed in advance. For linear regression the instability
-interval spans zero, so there is nothing to claim. Treat this as task-specific
-evidence, not a general result, and audit your own case with
-`bootstrap_instability`.
+On the 72 classification datasets the probabilities moved less, but the
+trees disagreed on the predicted class more often (+2.27% on the same scale).
+Accuracy fell from 70.16% to 69.17%. The 95% interval for the difference
+(-1.16 to -0.82 percentage points) crossed the one-point loss limit set in
+advance. If you act on a class label, check how often it changes.
 
 ## Check the resampler against a known answer
 
@@ -466,10 +462,9 @@ bootstrap = bootstrap_instability(
 mean squared pairwise       0.1156      0.1097
 ```
 
-The pairs bootstrap comes in 5% low at n=400, which is its finite-sample bias,
-not an error: rerun with n=1600 and the two agree to within one Monte Carlo
-standard error. Knowing the size and direction of that gap is worth more than
-either number alone.
+The pairs bootstrap comes in about 5% low on this sample of 400. Estimating
+bias would require averaging the gap over repeated samples. More bootstrap
+draws only reduce the Monte Carlo error for the sample at hand.
 
 `linear_instability` also has a heteroskedasticity-consistent branch
 (`robust=True`), which matters more than it sounds: with noise scaling in one
@@ -497,9 +492,9 @@ documented fixed-design assumptions, not general-purpose stabilizers.
 | Representative selection | `RepresentativeEstimator` |
 | Fixed-design linear calibration | `linear_instability`, `linear_frontier`, `shrinkage_coefficients` |
 
-Time-series and survey designs need resampling schemes this release does not
-implement, a moving-block bootstrap and design weights respectively, and the row
-bootstrap reports a number that is far too small on both. A stability frontier
+For dependent time series or complex surveys, resample according to the
+dependence or sampling design. Resampling individual rows can overstate or
+understate variation. A stability frontier
 is also a validation object: final predictive performance has to come from
 untouched data or an outer resampling loop.
 
