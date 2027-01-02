@@ -19,11 +19,15 @@ Roles, from `pap.md`:
                     split, the mechanism behind the greedy-vs-exact hypothesis
 """
 
-from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 import numpy as np
-from numpy.typing import NDArray
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from numpy.typing import NDArray
 
 __all__ = ["DGP", "make_dgp", "DGP_NAMES"]
 

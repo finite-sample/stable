@@ -6,10 +6,9 @@ import hashlib
 import json
 import platform
 import time
-from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import sklearn
@@ -31,6 +30,9 @@ from experiments.representative_confirmatory import (
     mean_mcse,
     symmetric_effect,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 PLAN_PATH = (
     Path(__file__).parents[1]

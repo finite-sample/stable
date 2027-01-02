@@ -50,7 +50,7 @@ doctest:
 # Docker-based CI (simple and clean)
 ci-docker:
 	COPYFILE_DISABLE=1 tar --exclude=.git --exclude=.venv --exclude=docs/_build --exclude=__pycache__ --exclude=.pytest_cache -cf - . | \
-		docker run --rm -i -w /app python:3.12 bash -c \
+		docker run --rm -i -w /app python:3.14-slim bash -c \
 		"tar -xf - && pip install uv && uv sync --group dev --group test --group experiments && make lint && make test"
 
 # Cleanup

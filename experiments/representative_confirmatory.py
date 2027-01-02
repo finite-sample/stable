@@ -10,9 +10,8 @@ import argparse
 import csv
 import hashlib
 import json
-from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from sklearn.datasets import (
@@ -28,6 +27,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
 from stable_cart import RepresentativeEstimator
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
 
 PLAN_PATH = (
     Path(__file__).parents[1]

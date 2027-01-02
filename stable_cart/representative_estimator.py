@@ -1,10 +1,9 @@
 """Select one fitted estimator representative of a prediction pool."""
 
 from numbers import Integral, Real
-from typing import Any, Literal, cast
+from typing import TYPE_CHECKING, Any, Literal, cast
 
 import numpy as np
-from numpy.typing import NDArray
 from sklearn.base import BaseEstimator, clone
 from sklearn.metrics import accuracy_score, r2_score
 from sklearn.model_selection import train_test_split
@@ -19,6 +18,9 @@ from sklearn.utils.validation import (
 )
 
 from .stability_utils import check_predict_input
+
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
 
 ProximityMetric = Literal[
     "auto", "rmse", "mae", "correlation", "disagreement", "probability_mse"
@@ -81,7 +83,7 @@ class RepresentativeEstimator(BaseEstimator):
         self.bootstrap_candidates = bootstrap_candidates
         self.random_state = random_state
 
-    def fit(self, X: Any, y: Any) -> "RepresentativeEstimator":
+    def fit(self, X: Any, y: Any) -> RepresentativeEstimator:
         """Fit the candidate pool, select its representative, and return ``self``."""
         self._validate_parameters()
         original_X = X

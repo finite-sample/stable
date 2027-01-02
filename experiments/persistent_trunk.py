@@ -9,11 +9,13 @@ the :mod:`stable_cart` package.
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+
+if TYPE_CHECKING:
+    from numpy.typing import ArrayLike, NDArray
 
 Task = Literal["classification", "regression"]
 Tree = DecisionTreeClassifier | DecisionTreeRegressor
