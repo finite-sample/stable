@@ -1,9 +1,12 @@
 """Select one fitted estimator representative of a prediction pool."""
 
 from numbers import Integral, Real
-from typing import TYPE_CHECKING, Any, Literal, cast
+from typing import Any, Literal, cast
 
 import numpy as np
+
+# scikit-learn inspects the fitted estimator signature at runtime.
+from numpy.typing import NDArray
 from sklearn.base import BaseEstimator, clone
 from sklearn.metrics import accuracy_score, r2_score
 from sklearn.model_selection import train_test_split
@@ -18,9 +21,6 @@ from sklearn.utils.validation import (
 )
 
 from .stability_utils import check_predict_input
-
-if TYPE_CHECKING:
-    from numpy.typing import NDArray
 
 ProximityMetric = Literal[
     "auto", "rmse", "mae", "correlation", "disagreement", "probability_mse"
