@@ -49,10 +49,12 @@ statistical or machine learning methods*, Biometrical Journal 65(8), 2023.
 """
 
 import warnings
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-from numpy.typing import NDArray
+
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
 
 __all__ = [
     "linear_instability",

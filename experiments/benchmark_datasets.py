@@ -10,7 +10,7 @@ Provides both real-world and synthetic datasets for:
 Focus on datasets that highlight prediction stability differences between algorithms.
 """
 
-from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
@@ -27,6 +27,9 @@ from sklearn.datasets import (
 )
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 # ============================================================================
 # SYNTHETIC REGRESSION DATASETS

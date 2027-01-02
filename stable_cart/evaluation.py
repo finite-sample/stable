@@ -1,11 +1,14 @@
 """Resampling-based prediction-instability audits."""
 
-from collections.abc import Callable
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
-from numpy.typing import NDArray
 from sklearn.utils import resample
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from numpy.typing import NDArray
 
 
 def _standard_error(values: NDArray[np.floating]) -> float:
@@ -102,7 +105,7 @@ def _cluster_rows(groups: Any, n_train: int) -> tuple[NDArray[Any], list[NDArray
         raise ValueError("groups must contain one label per training row.")
     try:
         missing = any(label is None or bool(label != label) for label in group_array)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         raise ValueError(
             "groups must not contain missing or nonscalar labels."
         ) from None

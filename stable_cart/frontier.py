@@ -21,8 +21,7 @@ protocol; this is the equivalent for scikit-learn estimators.
 """
 
 import time
-from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from sklearn.metrics import accuracy_score, r2_score
@@ -34,6 +33,9 @@ from sklearn.model_selection import (
 from sklearn.utils.validation import column_or_1d
 
 from .evaluation import _take_rows, bootstrap_predictions
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 __all__ = ["stability_frontier", "pareto_front"]
 

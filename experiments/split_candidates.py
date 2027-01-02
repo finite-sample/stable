@@ -1,11 +1,13 @@
 """Exhaustive split scoring for the experimental CART variants."""
 
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
-from numpy.typing import NDArray
 from sklearn.utils.validation import check_array, check_is_fitted
+
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
 
 Task = Literal["regression", "classification"]
 

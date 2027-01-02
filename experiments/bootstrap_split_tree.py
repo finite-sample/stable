@@ -81,7 +81,7 @@ class BootstrapSplitTree(BaseEstimator):
         self.max_candidates = max_candidates
         self.random_state = random_state
 
-    def fit(self, X: NDArray[Any], y: NDArray[Any]) -> "BootstrapSplitTree":
+    def fit(self, X: NDArray[Any], y: NDArray[Any]) -> BootstrapSplitTree:
         """Fit the experimental tree and return ``self``."""
         self._validate_parameters()
         X, y = cast(

@@ -12,7 +12,7 @@ authors = [
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 keywords = [
     "machine learning",
     "stability",
@@ -23,7 +23,7 @@ keywords = [
     "reproducibility"
 ]
 dependencies = [
-    "numpy>=2.1.0",
+    "numpy>=2.3.2",
     "scikit-learn>=1.10.0"
 ]
 classifiers = [
@@ -31,8 +31,8 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -48,7 +48,7 @@ Changelog = "https://github.com/finite-sample/stable-cart/blob/main/CHANGELOG.md
 Issues = "https://github.com/finite-sample/stable-cart/issues"
 
 [project.optional-dependencies]
-plots = ["matplotlib>=3.9.2"]
+plots = ["matplotlib>=3.10.5"]
 
 [dependency-groups]
 experiments = ["pandas>=1.5", "matplotlib>=3.5"]
@@ -81,7 +81,7 @@ docs = [
 # Ruff configuration
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 extend-exclude = ["docs"]
 
 [tool.ruff.lint]

@@ -4,6 +4,8 @@ from numbers import Integral, Real
 from typing import Any, Literal, cast
 
 import numpy as np
+
+# scikit-learn inspects the fitted estimator signature at runtime.
 from numpy.typing import NDArray
 from sklearn.base import BaseEstimator, clone
 from sklearn.metrics import accuracy_score, r2_score
@@ -81,7 +83,7 @@ class RepresentativeEstimator(BaseEstimator):
         self.bootstrap_candidates = bootstrap_candidates
         self.random_state = random_state
 
-    def fit(self, X: Any, y: Any) -> "RepresentativeEstimator":
+    def fit(self, X: Any, y: Any) -> RepresentativeEstimator:
         """Fit the candidate pool, select its representative, and return ``self``."""
         self._validate_parameters()
         original_X = X

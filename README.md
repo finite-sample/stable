@@ -517,16 +517,16 @@ python examples/user_workflow.py --output workflow-output
 ## Development
 
 ```bash
-uv sync --all-groups --python 3.12
+uv sync --all-groups --python 3.14
 make lint
 make test
 uv run pyright
 make docs
 ```
 
-The package and documentation builds require Python 3.12 or newer.
+The package and documentation builds require Python 3.14 or newer.
 
-`make ci-docker` runs the same lint and test checks in a standard Python 3.12
+`make ci-docker` runs the same lint and test checks in a standard Python 3.14
 container.
 
 ## Basis
