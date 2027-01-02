@@ -62,19 +62,19 @@ test = [
 dev = [
     { include-group = "test" },
     "codespell>=2.4",
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "pre-commit>=3.0",
     "pyright>=1.1.300",
     "vulture>=2.14",
     "deadcode>=2.4.1",
-    "pydoclint>=0.5",
+    "pydoclint>=0.12.1",
 ]
 docs = [
     "sphinx>=7.0",
     "furo>=2024.1.29",
-    "sphinx-autodoc-typehints>=3.17.10",
+    "sphinx-autodoc-typehints>=3.17.13",
     "sphinx-copybutton>=0.5",
-    "myst-parser>=2.0",
+    "myst-parser>=5.2.1",
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
 ]
 
